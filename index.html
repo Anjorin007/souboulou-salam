@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUBOULOU-SALAM - Voyages Spirituels Omra</title>
+    <meta name="description" content="Organisation de voyages spirituels Omra à La Mecque avec visite de Médine depuis le Bénin. Voyage encadré en toute sécurité avec services premium.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Couleurs light mode */
+            --color-primary: #0a5d36;
+            --color-primary-light: #117a45;
+            --color-secondary: #d4af37;
+            --color-secondary-light: #e6c869;
+            --color-white: #ffffff;
+            --color-light: #f8f9fa;
+            --color-gray: #6c757d;
+            --color-dark: #212529;
+            
+            /* Polices */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            /* Transitions */
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            
+            /* Ombres */
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 6px 15px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 15px 35px rgba(0, 0, 0, 0.12);
+            
+            /* Bordures */
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+        }
+
+        .dark-mode {
+            /* Couleurs dark mode */
+            --color-primary: #0a5d36;
+            --color-primary-light: #117a45;
+            --color-secondary: #d4af37;
+            --color-secondary-light: #e6c869;
+            --color-white: #121212;
+            --color-light: #1e1e1e;
+            --color-gray: #adb5bd;
+            --color-dark: #f8f9fa;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 6px 15px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.25);
+            --shadow-xl: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html[dir="rtl"] {
+            direction: rtl;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            line-height: 1.7;
+            transition: var(--transition-slow);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-spinner {
+            width: 64px;
+            height: 64px;
+            border: 3px solid rgba(10, 93, 54, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--color-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 8px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .logo img {
+            height: 56px;
+            width: 56px;
+            border-radius: 8px;
+            object-fit: contain;
+            display: inline-block;
+            transition: transform 0.5s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo div {
+            line-height: 1.2;
+        }
+
+        .logo .logo-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .logo .tag {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            margin-top: 2px;
+            display: block;
+            font-weight: 400;
+        }
+
+        .logo:hover img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item {
+            margin: 0 4px;
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--color-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(10, 93, 54, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            color: var(--color-primary);
+        }
+
+        .nav-link.active {
+            color: var(--color-primary);
+            background-color: rgba(10, 93, 54, 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .language-selector {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .current-language {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: rgba(10, 93, 54, 0.05);
+        }
+
+        .current-language:hover {
+            background: rgba(10, 93, 54, 0.1);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background: var(--color-white);
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--border-radius);
+            padding: 8px;
+            display: none;
+            min-width: 140px;
+            z-index: 100;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .language-option {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-option:hover {
+            background: var(--color-light);
+            color: var(--color-primary);
+        }
+
+        .language-selector:focus-within .language-dropdown,
+        .language-selector:hover .language-dropdown {
+            display: block;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--color-dark);
+            padding: 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: rgba(10, 93, 54, 0.05);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(10, 93, 54, 0.1);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-dark);
+            padding: 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: rgba(10, 93, 54, 0.05);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(10, 93, 54, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 93, 54, 0.85) 0%, rgba(10, 93, 54, 0.7) 100%), url('https://images.unsplash.com/photo-1541289550374-ae2ae3d8a74e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--color-white);
+            padding: 120px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230a5d36' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            margin-bottom: 32px;
+            font-weight: 300;
+            max-width: 600px;
+            opacity: 0.95;
+        }
+
+        .hero-highlight {
+            color: var(--color-secondary);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--color-secondary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-highlight:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn i {
+            margin-right: 8px;
+            transition: var(--transition);
+        }
+
+        .btn:hover i {
+            transform: translateX(4px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--color-white);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            top: 25%;
+            right: 15%;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            bottom: 30%;
+            right: 10%;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-primary);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--color-secondary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--color-light);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--color-secondary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .feature-text {
+            color: var(--color-gray);
+            margin-top: auto;
+        }
+
+        /* Organizers */
+        .organizers {
+            background: var(--color-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organizers::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(10, 93, 54, 0.05);
+            z-index: 0;
+        }
+
+        .organizers::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.05);
+            z-index: 0;
+        }
+
+        .organizers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .organizer-card {
+            text-align: center;
+            background: var(--color-white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organizer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .organizer-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .organizer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .organizer-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 24px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 4px solid var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .organizer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .organizer-card:hover .organizer-img img {
+            transform: scale(1.05);
+        }
+
+        .organizer-name {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .organizer-role {
+            color: var(--color-secondary);
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .organizer-desc {
+            color: var(--color-gray);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 280px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            display: block;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--color-light);
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--color-white);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            color: var(--color-gray);
+            position: relative;
+            padding: 0 0 0 30px;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            font-size: 60px;
+            color: var(--color-secondary);
+            font-family: var(--font-heading);
+            line-height: 1;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 3px solid var(--color-white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .author-details {
+            overflow: hidden;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+
+        .author-title {
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-form {
+            background: var(--color-light);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e6e6e6;
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background: var(--color-white);
+            color: var(--color-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(10, 93, 54, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--color-light);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            background: rgba(10, 93, 54, 0.05);
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(10, 93, 54, 0.1);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.1);
+        }
+
+        .contact-details h4 {
+            margin-bottom: 6px;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        .contact-details p {
+            color: var(--color-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-col h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--color-secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            margin-bottom: 12px;
+        }
+
+        .footer-link a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-link a:hover {
+            color: var(--color-white);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--color-white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--color-primary-light);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.6rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--color-white);
+                width: 100%;
+                height: calc(100vh - 80px);
+                padding: 40px 20px;
+                transition: left 0.4s ease;
+                box-shadow: var(--shadow-lg);
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 8px 0;
+                width: 100%;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-container {
+                padding: 12px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-card, .organizer-card, .testimonial-card {
+                padding: 24px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .logo img {
+                height: 48px;
+                width: 48px;
+            }
+            
+            .logo .logo-name {
+                font-size: 1.1rem;
+            }
+            
+            .logo .tag {
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                width: 100%;
+            }
+            
+            .header-actions {
+                gap: 8px;
+            }
+            
+            .current-language {
+                padding: 6px 10px;
+            }
+            
+            .theme-toggle, .mobile-menu-btn {
+                padding: 6px;
+            }
+        }
+
+        /* RTL Support */
+        html[dir="rtl"] .language-dropdown {
+            right: auto;
+            left: 0;
+        }
+        
+        html[dir="rtl"] .author-img {
+            margin-right: 0;
+            margin-left: 16px;
+        }
+        
+        html[dir="rtl"] .footer-link a:hover {
+            transform: translateX(-5px);
+        }
+        
+        html[dir="rtl"] .testimonial-text {
+            padding: 0 30px 0 0;
+        }
+        
+        html[dir="rtl"] .testimonial-text::before {
+            left: auto;
+            right: 0;
+        }
+        
+        html[dir="rtl"] .btn i {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+        
+        html[dir="rtl"] .contact-item:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo" aria-label="SOUBOULOU-SALAM home">
+                <img src="images/logo.png" alt="SOUBOULOU-SALAM Logo">
+                <div>
+                    <span class="logo-name">SOUBOULOU‑SALAM</span>
+                    <span class="tag">Voyages Spirituels</span>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+                <li class="nav-item"><a href="#home" class="nav-link active" data-i18n="home">Accueil</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link" data-i18n="about">À propos</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link" data-i18n="services">Services</a></li>
+                <li class="nav-item"><a href="#gallery" class="nav-link" data-i18n="gallery">Galerie</a></li>
+                <li class="nav-item"><a href="#testimonials" class="nav-link" data-i18n="testimonials">Témoignages</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link" data-i18n="contact">Contact</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <div class="language-selector" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <div class="current-language"><span>FR</span> <i class="fas fa-chevron-down"></i></div>
+                    <div class="language-dropdown" role="menu">
+                        <div class="language-option" data-lang="fr" role="menuitem"><i class="fas fa-check"></i> Français</div>
+                        <div class="language-option" data-lang="en" role="menuitem">English</div>
+                        <div class="language-option" data-lang="ar" role="menuitem">العربية</div>
+                    </div>
+                </div>
+                
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="hero-title" data-i18n="heroTitle">Voyage Spirituel Omra à La Mecque</h1>
+                <p class="hero-subtitle">avec visite de <span class="hero-highlight">Médine</span> - Organisation depuis le Bénin</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn" data-i18n="bookNow"><i class="fas fa-calendar-check"></i> Réserver maintenant</a>
+                    <a href="#services" class="btn btn-outline" data-i18n="learnMore"><i class="fas fa-info-circle"></i> En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="ourServices">Nos Services Premium</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Découvrez notre offre complète pour un pèlerinage spirituel inoubliable</p>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="securityTitle">Voyage Sécurisé</h3>
+                    <p class="feature-text" data-i18n="securityDesc">Encadrement par des experts tout au long de votre pèlerinage pour une expérience sereine.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="hotelTitle">Hébergement Premium</h3>
+                    <p class="feature-text" data-i18n="hotelDesc">Chambres d'hôtel modernes et confortables à proximité des lieux saints.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="trainTitle">Transport de Qualité</h3>
+                    <p class="feature-text" data-i18n="trainDesc">Train rapide et confortable entre La Mecque et Médine pour votre convenience.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="feature-title" data-i18n="guidanceTitle">Guidance Spirituelle</h3>
+                    <p class="feature-text" data-i18n="guidanceDesc">Sessions d'orientation religieuse avec des érudits pour approfondir votre expérience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizers Section -->
+    <section class="section organizers" id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="ourOrganizers">Nos Organisateurs</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Rencontrez les experts qui rendront votre pèlerinage inoubliable</p>
+            
+            <div class="organizers-grid">
+                <div class="organizer-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="organizer-img">
+                        <img src="images/gn (2).jpg" alt="USTAZ SAOBANE ALABI" loading="lazy">
+                    </div>
+                    <h3 class="organizer-name">USTAZ SAOBANE ALABI</h3>
+                    <p class="organizer-role" data-i18n="organizerRole">Guide Spirituel</p>
+                    <p class="organizer-desc" data-i18n="organizerDesc1">Expert en organisation de pèlerinages avec plus de 10 ans d'expérience.</p>
+                </div>
+                
+                <div class="organizer-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="organizer-img">
+                        <img src="images/gn (1).jpg" alt="USTAZ ABDUL GANIY KERIM" loading="lazy">
+                    </div>
+                    <h3 class="organizer-name">USTAZ ABDUL GANIY KERIM</h3>
+                    <p class="organizer-role" data-i18n="organizerRole">Guide Spirituel</p>
+                    <p class="organizer-desc" data-i18n="organizerDesc2">Spécialiste des rites omra et accompagnateur dévoué pour votre voyage spirituel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="galleryTitle">Galerie</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Découvrez les lieux saints et nos services en images</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/mecque.jpg" alt="La Mecque" loading="lazy">
+                    <div class="gallery-caption">La Mecque</div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="250">
+                    <img src="images/medina.jpg" alt="Médine" loading="lazy">
+                    <div class="gallery-caption">Médine</div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/tgv.jpg" alt="TGV" loading="lazy">
+                    <div class="gallery-caption">Train à grande vitesse</div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+                    <img src="images/hotel.jpg" alt="Hôtel" loading="lazy">
+                    <div class="gallery-caption">Hébergement premium</div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="images/avion.jpg" alt="Avion" loading="lazy">
+                    <div class="gallery-caption">Vol confortable</div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="450">
+                    <img src="images/groupe.jpg" alt="Groupe" loading="lazy">
+                    <div class="gallery-caption">Groupes accompagnés</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="testimonialsTitle">Témoignages</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Ce que nos pèlerins disent de leur expérience</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-text" data-i18n="testimonial1">"Une expérience spirituelle incroyable. L'organisation était impeccable et les guides très attentionnés."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="images/aisha.jpg" alt="Aisha Diallo" loading="lazy">
+                        </div>
+                        <div class="author-details">
+                            <div class="author-name">Aisha Diallo</div>
+                            <div class="author-title" data-i18n="pilgrim">Pèlerine 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <p class="testimonial-text" data-i18n="testimonial2">"Voyage très bien organisé depuis le Bénin. Les hôtels étaient confortables et proches des lieux saints."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="images/salami.jpg" alt="Ibrahim Salami" loading="lazy">
+                        </div>
+                        <div class="author-details">
+                            <div class="author-name">Ibrahim Salami</div>
+                            <div class="author-title" data-i18n="pilgrim">Pèlerin 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <p class="testimonial-text" data-i18n="testimonial3">"Je recommande vivement SOUBOULOU-SALAM pour leur professionnalisme et leur accompagnement spirituel de qualité."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="images/fatuma.jpg" alt="Fatoumatou Bello" loading="lazy">
+                        </div>
+                        <div class="author-details">
+                            <div class="author-name">Fatoumatou Bello</div>
+                            <div class="author-title" data-i18n="pilgrim">Pèlerine 2022</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="contactTitle">Contact & Réservation</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Prenez contact avec nous pour organiser votre pèlerinage</p>
+            
+            <div class="contact-grid">
+                <div class="contact-form" data-aos="fade-up" data-aos-delay="200">
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label" data-i18n="name">Nom complet</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-i18n="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label" data-i18n="phone">Téléphone</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label" data-i18n="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" data-i18n="sendMessage"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="250">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4 data-i18n="addressTitle">Adresse</h4>
+                            <p data-i18n="address">Cotonou, Bénin</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4 data-i18n="phoneTitle">Téléphone</h4>
+                            <p>+229 XX XX XX XX</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="350">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4 data-i18n="emailTitle">Email</h4>
+                            <p>contact@souboulou-salam.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>+229 XX XX XX XX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>SOUBOULOU-SALAM</h3>
+                    <p data-i18n="footerDesc">Organisation de voyages spirituels Omra à La Mecque avec visite de Médine depuis le Bénin.</p>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="250">
+                    <h3 data-i18n="quickLinks">Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#home" data-i18n="home">Accueil</a></li>
+                        <li class="footer-link"><a href="#about" data-i18n="about">À propos</a></li>
+                        <li class="footer-link"><a href="#services" data-i18n="services">Services</a></li>
+                        <li class="footer-link"><a href="#gallery" data-i18n="gallery">Galerie</a></li>
+                        <li class="footer-link"><a href="#contact" data-i18n="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3 data-i18n="services">Services</h3>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#services" data-i18n="omra">Omra</a></li>
+                        <li class="footer-link"><a href="#services" data-i18n="trips">Voyages</a></li>
+                        <li class="footer-link"><a href="#services" data-i18n="events">Événements</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="350">
+                    <h3 data-i18n="followUs">Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SOUBOULOU-SALAM. <span data-i18n="allRightsReserved">Tous droits réservés.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS library for scroll animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Multi-language support
+        const translations = {
+            'fr': {
+                'home': 'Accueil',
+                'about': 'À propos',
+                'services': 'Services',
+                'gallery': 'Galerie',
+                'testimonials': 'Témoignages',
+                'contact': 'Contact',
+                'heroTitle': 'Voyage Spirituel Omra à La Mecque',
+                'bookNow': 'Réserver maintenant',
+                'learnMore': 'En savoir plus',
+                'ourServices': 'Nos Services Premium',
+                'securityTitle': 'Voyage Sécurisé',
+                'securityDesc': 'Encadrement par des experts tout au long de votre pèlerinage pour une expérience sereine.',
+                'hotelTitle': 'Hébergement Premium',
+                'hotelDesc': 'Chambres d\'hôtel modernes et confortables à proximité des lieux saints.',
+                'trainTitle': 'Transport de Qualité',
+                'trainDesc': 'Train rapide et confortable entre La Mecque et Médine pour votre convenience.',
+                'guidanceTitle': 'Guidance Spirituelle',
+                'guidanceDesc': 'Sessions d\'orientation religieuse avec des érudits pour approfondir votre expérience.',
+                'ourOrganizers': 'Nos Organisateurs',
+                'organizerRole': 'Guide Spirituel',
+                'organizerDesc1': 'Expert en organisation de pèlerinages avec plus de 10 ans d\'expérience.',
+                'organizerDesc2': 'Spécialiste des rites omra et accompagnateur dévoué pour votre voyage spirituel.',
+                'galleryTitle': 'Galerie',
+                'testimonialsTitle': 'Témoignages',
+                'testimonial1': '"Une expérience spirituelle incroyable. L\'organisation était impeccable et les guides très attentionnés."',
+                'testimonial2': '"Voyage très bien organisé depuis le Bénin. Les hôtels étaient confortables et proches des lieux saints."',
+                'testimonial3': '"Je recommande vivement SOUBOULOU-SALAM pour leur professionnalisme et leur accompagnement spirituel de qualité."',
+                'pilgrim': 'Pèlerin',
+                'contactTitle': 'Contact & Réservation',
+                'name': 'Nom complet',
+                'email': 'Email',
+                'phone': 'Téléphone',
+                'message': 'Message',
+                'sendMessage': 'Envoyer le message',
+                'addressTitle': 'Adresse',
+                'address': 'Cotonou, Bénin',
+                'phoneTitle': 'Téléphone',
+                'emailTitle': 'Email',
+                'footerDesc': 'Organisation de voyages spirituels Omra à La Mecque avec visite de Médine depuis le Bénin.',
+                'quickLinks': 'Liens Rapides',
+                'omra': 'Omra',
+                'trips': 'Voyages',
+                'events': 'Événements',
+                'followUs': 'Suivez-nous',
+                'allRightsReserved': 'Tous droits réservés.'
+            },
+            'en': {
+                'home': 'Home',
+                'about': 'About',
+                'services': 'Services',
+                'gallery': 'Gallery',
+                'testimonials': 'Testimonials',
+                'contact': 'Contact',
+                'heroTitle': 'Spiritual Umrah Journey to Mecca',
+                'bookNow': 'Book Now',
+                'learnMore': 'Learn More',
+                'ourServices': 'Our Premium Services',
+                'securityTitle': 'Secure Journey',
+                'securityDesc': 'Expert guidance throughout your pilgrimage for a serene experience.',
+                'hotelTitle': 'Premium Accommodation',
+                'hotelDesc': 'Modern and comfortable hotel rooms near the holy sites.',
+                'trainTitle': 'Quality Transportation',
+                'trainDesc': 'Fast and comfortable train between Mecca and Medina for your convenience.',
+                'guidanceTitle': 'Spiritual Guidance',
+                'guidanceDesc': 'Religious orientation sessions with scholars to deepen your experience.',
+                'ourOrganizers': 'Our Organizers',
+                'organizerRole': 'Spiritual Guide',
+                'organizerDesc1': 'Expert in pilgrimage organization with over 10 years of experience.',
+                'organizerDesc2': 'Specialist in Umrah rites and dedicated companion for your spiritual journey.',
+                'galleryTitle': 'Gallery',
+                'testimonialsTitle': 'Testimonials',
+                'testimonial1': '"An incredible spiritual experience. The organization was impeccable and the guides very attentive."',
+                'testimonial2': '"Very well organized trip from Benin. The hotels were comfortable and close to the holy sites."',
+                'testimonial3': '"I highly recommend SOUBOULOU-SALAM for their professionalism and quality spiritual guidance."',
+                'pilgrim': 'Pilgrim',
+                'contactTitle': 'Contact & Reservation',
+                'name': 'Full Name',
+                'email': 'Email',
+                'phone': 'Phone',
+                'message': 'Message',
+                'sendMessage': 'Send Message',
+                'addressTitle': 'Address',
+                'address': 'Cotonou, Benin',
+                'phoneTitle': 'Phone',
+                'emailTitle': 'Email',
+                'footerDesc': 'Organization of spiritual Umrah journeys to Mecca with Medina visit from Benin.',
+                'quickLinks': 'Quick Links',
+                'omra': 'Umrah',
+                'trips': 'Trips',
+                'events': 'Events',
+                'followUs': 'Follow Us',
+                'allRightsReserved': 'All rights reserved.'
+            },
+            'ar': {
+                'home': 'الرئيسية',
+                'about': 'من نحن',
+                'services': 'خدماتنا',
+                'gallery': 'معرض الصور',
+                'testimonials': 'الشهادات',
+                'contact': 'اتصل بنا',
+                'heroTitle': 'رحلة عمرة روحانية إلى مكة المكرمة',
+                'bookNow': 'احجز الآن',
+                'learnMore': 'اعرف المزيد',
+                'ourServices': 'خدماتنا المميزة',
+                'securityTitle': 'رحلة آمنة',
+                'securityDesc': 'إرشاد من قبل خبراء طوال فترة الحج لتجربة هادئة.',
+                'hotelTitle': 'إقامة فاخرة',
+                'hotelDesc': 'غرف فندقية حديثة ومريحة قريبة من الأماكن المقدسة.',
+                'trainTitle': 'مواصلات مريحة',
+                'trainDesc': 'قطار سريع ومريح بين مكة والمدينة لراحتك.',
+                'guidanceTitle': 'إرشاد روحاني',
+                'guidanceDesc': 'جلسات توجيه دينية مع علماء لتعميق تجربتك.',
+                'ourOrganizers': 'منظمونا',
+                'organizerRole': 'مرشد روحاني',
+                'organizerDesc1': 'خبير في تنظيم الحج مع أكثر من 10 سنوات من الخبرة.',
+                'organizerDesc2': 'متخصص في مناسك العمرة ومرافق مخلص لرحلتك الروحانية.',
+                'galleryTitle': 'معرض الصور',
+                'testimonialsTitle': 'الشهادات',
+                'testimonial1': '"تجربة روحانية مذهلة. التنظيم كان لا تشوبه شائبة والمرشدون كانوا جد مهتمين."',
+                'testimonial2': '"رحلة منظمة بشكل جيد جدا من Benin. الفنادق كانت مريحة وقريبة من الأماكن المقدسة."',
+                'testimonial3': '"أوصي بشدة بـ SOUBOULOU-SALAM لإحترافيتهم وتوجيههم الروحاني عالي الجودة."',
+                'pilgrim': 'حاج',
+                'contactTitle': 'اتصل بنا & الحجز',
+                'name': 'الاسم الكامل',
+                'email': 'البريد الإلكتروني',
+                'phone': 'الهاتف',
+                'message': 'الرسالة',
+                'sendMessage': 'إرسال الرسالة',
+                'addressTitle': 'العنوان',
+                'address': 'كوتونو، Benin',
+                'phoneTitle': 'الهاتف',
+                'emailTitle': 'البريد الإلكتروني',
+                'footerDesc': 'تنظيم رحلات عمرة روحانية إلى مكة المكرمة مع زيارة المدينة المنورة من Benin.',
+                'quickLinks': 'روابط سريعة',
+                'omra': 'عمرة',
+                'trips': 'رحلات',
+                'events': 'أحداث',
+                'followUs': 'تابعنا',
+                'allRightsReserved': 'جميع الحقوق محفوظة.'
+            }
+        };
+
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        const header = document.getElementById('header');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const themeToggle = document.getElementById('themeToggle');
+        const languageOptions = document.querySelectorAll('.language-option');
+        const backToTop = document.getElementById('backToTop');
+        const htmlElement = document.documentElement;
+
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', 
+                navMenu.classList.contains('active') ? 'true' : 'false');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Back to top button visibility
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Active nav link based on scroll position
+            const sections = document.querySelectorAll('section');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Dark/Light Mode Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.innerHTML = document.body.classList.contains('dark-mode')
+                ? '<i class="fas fa-sun"></i>'
+                : '<i class="fas fa-moon"></i>';
+            
+            // Save preference to localStorage
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        // Language Change
+        languageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.getAttribute('data-lang');
+                changeLanguage(lang);
+                
+                // Update current language display
+                document.querySelector('.current-language span').textContent = lang.toUpperCase();
+                
+                // Update active language in dropdown
+                languageOptions.forEach(opt => {
+                    if (opt.getAttribute('data-lang') === lang) {
+                        opt.innerHTML = '<i class="fas fa-check"></i> ' + opt.textContent;
+                    } else {
+                        opt.innerHTML = opt.textContent;
+                    }
+                });
+            });
+        });
+
+        // Change Language Function
+        function changeLanguage(lang) {
+            // Update lang attribute of html element
+            htmlElement.setAttribute('lang', lang);
+            
+            // Update direction for RTL languages
+            if (lang === 'ar') {
+                htmlElement.setAttribute('dir', 'rtl');
+            } else {
+                htmlElement.setAttribute('dir', 'ltr');
+            }
+            
+            // Translate all elements
+            const elementsToTranslate = document.querySelectorAll('[data-i18n]');
+            elementsToTranslate.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Save language preference
+            localStorage.setItem('language', lang);
+        }
+
+        // Form Submission
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const lang = localStorage.getItem('language') || 'fr';
+            const messages = {
+                'fr': 'Merci pour votre message. Nous vous contacterons très bientôt.',
+                'en': 'Thank you for your message. We will contact you very soon.',
+                'ar': 'شكراً على رسالتك. سنتواصل معك قريباً جداً.'
+            };
+            
+            // Create and show notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--color-primary);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: var(--shadow-lg);
+                z-index: 10000;
+                animation: fadeInUp 0.5s ease;
+            `;
+            notification.textContent = messages[lang] || messages['fr'];
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'fadeOutDown 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 5000);
+            
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize based on user preferences
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set theme based on localStorage or system preference
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            
+            // Set language based on localStorage or browser language
+            const savedLanguage = localStorage.getItem('language');
+            const browserLanguage = navigator.language.split('-')[0];
+            
+            if (savedLanguage) {
+                changeLanguage(savedLanguage);
+                document.querySelector('.current-language span').textContent = savedLanguage.toUpperCase();
+                
+                // Update active language in dropdown
+                languageOptions.forEach(opt => {
+                    if (opt.getAttribute('data-lang') === savedLanguage) {
+                        opt.innerHTML = '<i class="fas fa-check"></i> ' + opt.textContent;
+                    }
+                });
+            } else if (translations[browserLanguage]) {
+                changeLanguage(browserLanguage);
+                document.querySelector('.current-language span').textContent = browserLanguage.toUpperCase();
+            }
+            
+            // Lazy load images
+            if ('IntersectionObserver' in window) {
+                const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+                
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.src;
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
